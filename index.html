@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10º Congresso Brasileiro Sobre Mulheres na Polícia</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Swiper CSS (Para o Carrossel) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+    <!-- Google Fonts (Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome (Ícones) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        policeBlack: '#0a0a0a',
+                        policeDark: '#121212',
+                        policeGray: '#1f1f1f',
+                        policeYellow: '#FFD700', // Amarelo Ouro
+                        policeYellowHover: '#E6C200',
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            scroll-behavior: smooth;
+        }
+        .hero-overlay {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.8), rgba(10,10,10,1));
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #FFD700;
+            margin-top: 10px;
+        }
+        /* Ajustes do Swiper */
+        .swiper {
+            width: 100%;
+            padding-bottom: 40px; 
+        }
+        .swiper-slide {
+            background-position: center;
+            background-size: cover;
+            width: 300px;
+            height: 400px; 
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .swiper-slide img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            object-position: top; 
+            cursor: pointer;
+        }
+        /* Modal de Zoom */
+        #imageModal {
+            transition: opacity 0.3s ease;
+        }
+
+        /* --- ANIMAÇÃO DA SIRENE --- */
+        @keyframes sirenRed {
+            0%, 50% { opacity: 1; box-shadow: 0 0 30px #ff0000; background-color: #ff0000; }
+            51%, 100% { opacity: 0.2; box-shadow: none; background-color: #500000; }
+        }
+        @keyframes sirenBlue {
+            0%, 50% { opacity: 0.2; box-shadow: none; background-color: #000050; }
+            51%, 100% { opacity: 1; box-shadow: 0 0 30px #0000ff; background-color: #0000ff; }
+        }
+        .siren-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .light {
+            width: 80px;
+            height: 8px;
+            border-radius: 4px;
+        }
+        .light-red {
+            animation: sirenRed 0.4s infinite; /* Pisca rápido */
+        }
+        .light-blue {
+            animation: sirenBlue 0.4s infinite; /* Pisca rápido alternado */
+        }
+
+    </style>
+</head>
+<body class="bg-policeBlack text-gray-200 font-sans antialiased">
+
+    <!-- NAV BAR -->
+    <nav class="fixed w-full z-50 bg-policeDark/95 backdrop-blur-sm border-b border-gray-800 py-4">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="text-xl font-bold text-white tracking-wider">
+                MULHERES NA <span class="text-policeYellow">POLÍCIA</span>
+            </div>
+            <a href="https://doity.com.br/mulheresnapoliciia" target="_blank" class="hidden md:block bg-policeYellow text-policeBlack font-bold py-2 px-6 rounded hover:bg-white transition duration-300">
+                INSCREVA-SE AGORA
+            </a>
+        </div>
+    </nav>
+
+    <!-- HEADER / HERO SECTION (IMAGEM 01) -->
+    <header class="relative min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 z-0">
+            <img src="img01.jpeg" alt="Congresso Mulheres na Polícia" class="w-full h-full object-cover object-top opacity-50">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+
+        <div class="relative z-10 container mx-auto px-6 text-center">
+            
+            <!-- EFEITO SIRENE -->
+            <div class="siren-bar">
+                <div class="light light-red"></div>
+                <div class="light light-blue"></div>
+            </div>
+
+            <span class="inline-block py-1 px-3 border border-policeYellow text-policeYellow text-sm font-bold tracking-widest mb-4 rounded uppercase">
+                O Maior Evento do Brasil
+            </span>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white mb-6 leading-tight">
+                10º Congresso Brasileiro Sobre <br>
+                <span class="text-policeYellow">Mulheres na Polícia</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto font-light">
+                “Liderança, Força e Protagonismo na Segurança Pública do Brasil.”
+            </p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-10 text-sm md:text-base font-semibold">
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-calendar-alt text-policeYellow text-xl"></i>
+                    <!-- Data Atualizada -->
+                    <span>20, 21 e 22 de Maio de 2026</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <i class="fas fa-map-marker-alt text-policeYellow text-xl"></i>
+                    <span>Belo Horizonte, MG</span>
+                </div>
+            </div>
+
+            <a href="https://doity.com.br/mulheresnapoliciia" target="_blank" class="inline-block bg-policeYellow text-policeBlack font-extrabold text-lg py-4 px-10 rounded shadow-[0_0_20px_rgba(255,215,0,0.5)] hover:bg-white hover:scale-105 transition-all duration-300">
+                GARANTIR MINHA VAGA
+            </a>
+        </div>
+    </header>
+
+    <!-- SOBRE O EVENTO (IMAGEM 02) -->
+    <section class="py-20 bg-policeDark">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 section-title">O Encontro da Força Feminina</h2>
+                <p class="text-gray-400 mb-6 leading-relaxed text-lg">
+                    Este é um encontro nacional para <strong>valorizar, capacitar e fortalecer</strong> o papel da mulher na segurança pública.
+                </p>
+                <p class="text-gray-400 mb-6 leading-relaxed">
+                    O <strong>10º Congresso Brasileiro Sobre Mulheres na Polícia</strong> é o único evento do país dedicado exclusivamente às mulheres que atuam na linha de frente e na gestão da segurança. Reunimos referências da Polícia Federal, Civil, Militar e órgãos estratégicos para apresentar casos reais e soluções inovadoras.
+                </p>
+                <ul class="space-y-4 mb-8">
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-policeYellow mt-1"></i>
+                        <span>Atualização profissional de alto nível.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-policeYellow mt-1"></i>
+                        <span>Networking com líderes de todo o Brasil.</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <i class="fas fa-check-circle text-policeYellow mt-1"></i>
+                        <span>Ambiente acolhedor, técnico e inspirador.</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative">
+                <div class="absolute -inset-4 bg-policeYellow/20 rounded-lg transform translate-x-2 translate-y-2"></div>
+                <img src="img02.jpeg" alt="Mulheres na Segurança" class="relative rounded-lg shadow-2xl w-full h-auto hover-scale">
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA DESTAQUE 1 (CARROSSEL AUTOMÁTICO) -->
+    <section class="py-10 bg-black">
+        <div class="container mx-auto px-6">
+            <h3 class="text-white font-bold mb-6 border-l-4 border-policeYellow pl-3">Galeria de Destaques</h3>
+            
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="img03.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img04.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img05.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img01.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img02.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img16.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img17.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img18.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img19.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img20.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img21.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img22.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img23.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img24.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img25.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img26.jpeg" onclick="openModal(this.src)"></div>
+                </div>
+            </div>
+            <p class="text-center text-gray-500 text-xs mt-2"><i class="fas fa-hand-pointer"></i> Clique na imagem para ampliar</p>
+        </div>
+    </section>
+
+    <!-- PÚBLICO ALVO -->
+    <section class="py-20 bg-policeGray">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-white section-title inline-block">Para Quem é Este Congresso?</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-policeDark p-8 rounded border-b-4 border-policeYellow hover:bg-gray-800 transition">
+                    <i class="fas fa-user-shield text-4xl text-policeYellow mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Policiais Femininas</h3>
+                    <p class="text-gray-400">De todas as forças: Civil, Militar, Penal, Rodoviária, Científica e Federal.</p>
+                </div>
+                <div class="bg-policeDark p-8 rounded border-b-4 border-policeYellow hover:bg-gray-800 transition">
+                    <i class="fas fa-university text-4xl text-policeYellow mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Estudantes e Acadêmicas</h3>
+                    <p class="text-gray-400">Direito, Segurança Pública e pesquisadoras em gênero e segurança.</p>
+                </div>
+                <div class="bg-policeDark p-8 rounded border-b-4 border-policeYellow hover:bg-gray-800 transition">
+                    <i class="fas fa-users-cog text-4xl text-policeYellow mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Gestores e Autoridades</h3>
+                    <p class="text-gray-400">Profissionais que atuam em políticas públicas e gestão de segurança.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROGRAMAÇÃO / TEMAS (IMAGEM 07) -->
+    <section class="py-20 bg-policeDark relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row gap-16 items-start">
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-white mb-8 section-title">Programação e Eixos Temáticos</h2>
+                    <p class="text-gray-300 mb-8">Debates profundos e técnicos sobre o futuro da segurança.</p>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="bg-policeGray p-4 rounded flex items-center gap-4">
+                            <i class="fas fa-star text-policeYellow"></i> <span class="font-semibold">Liderança feminina e Gestão de Crises</span>
+                        </div>
+                        <div class="bg-policeGray p-4 rounded flex items-center gap-4">
+                            <i class="fas fa-hand-holding-heart text-policeYellow"></i> <span class="font-semibold">Enfrentamento à violência contra a mulher</span>
+                        </div>
+                        <div class="bg-policeGray p-4 rounded flex items-center gap-4">
+                            <i class="fas fa-crosshairs text-policeYellow"></i> <span class="font-semibold">Operações policiais: táticas e desafios reais</span>
+                        </div>
+                        <div class="bg-policeGray p-4 rounded flex items-center gap-4">
+                            <i class="fas fa-brain text-policeYellow"></i> <span class="font-semibold">Saúde mental e valorização profissional</span>
+                        </div>
+                        <div class="bg-policeGray p-4 rounded flex items-center gap-4">
+                            <i class="fas fa-laptop-code text-policeYellow"></i> <span class="font-semibold">Tecnologia, Inteligência e Inovação</span>
+                        </div>
+                    </div>
+                    <div class="mt-8 bg-policeBlack border border-policeYellow/30 p-6 rounded-lg">
+                        <h4 class="text-policeYellow font-bold mb-2 uppercase tracking-wide">Destaques da Programação</h4>
+                        <ul class="text-sm text-gray-300 space-y-2 italic">
+                            <li>“O Futuro da Segurança Pública com Protagonismo Feminino”</li>
+                            <li>“Assédio, Carreira e Respeito: Como Avançar Dentro da Corporação”</li>
+                            <li>“Operações Reais: Relatos de Mulheres na Linha de Frente”</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 w-full">
+                    <img src="img06.jpeg" alt="Palestras" class="rounded-lg shadow-2xl w-full h-auto object-top hover-scale">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIA MOMENTOS (CARROSSEL AUTOMÁTICO 2) -->
+    <section class="py-10 bg-black">
+        <div class="container mx-auto px-6">
+            <h3 class="text-white font-bold mb-6 border-l-4 border-policeYellow pl-3">Momentos do Congresso</h3>
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="img08.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img09.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img10.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img11.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img12.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img27.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img28.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img29.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img30.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img31.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img32.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img33.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img34.jpeg" onclick="openModal(this.src)"></div>
+                    <div class="swiper-slide"><img src="img35.jpeg" onclick="openModal(this.src)"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICADO (Datas e Locais Ajustados) -->
+    <section class="py-20 relative bg-fixed bg-cover bg-center" style="background-image: url('img14.jpg');">
+        <div class="absolute inset-0 bg-policeBlack/90"></div>
+        <div class="container mx-auto px-6 relative z-10 text-center">
+            <i class="fas fa-graduation-cap text-6xl text-policeYellow mb-6"></i>
+            <h2 class="text-3xl md:text-5xl font-bold text-white mb-6">Certificação Oficial</h2>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10">
+                Garanta um certificado de <strong>30 horas</strong>, essencial para sua progressão funcional, capacitação e enriquecimento curricular.
+            </p>
+            
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto text-left bg-policeGray/50 p-8 rounded-lg backdrop-blur-sm border border-gray-700">
+                <!-- Dia 20 -->
+                <div class="flex flex-col justify-center">
+                    <h4 class="text-policeYellow font-bold text-2xl mb-2 flex items-center">
+                        <i class="far fa-calendar-alt mr-3"></i>Dia 20 de Maio
+                    </h4>
+                    <p class="text-white text-lg font-semibold mb-1">Sessão Solene às 19h00</p>
+                    <p class="text-gray-400 text-sm uppercase tracking-wide"> Assembleia Legislativa</p>
+                </div>
+                
+                <!-- Dias 21 e 22 -->
+                <div class="flex flex-col justify-center border-l-0 md:border-l border-gray-600 md:pl-8 mt-6 md:mt-0">
+                    <h4 class="text-policeYellow font-bold text-2xl mb-2 flex items-center">
+                        <i class="far fa-calendar-check mr-3"></i>Dias 21 e 22 de Maio
+                    </h4>
+                    <p class="text-white text-lg font-semibold mb-1">Congresso dia 21 (14:00h às 21h)</p>
+                    <p class="text-white text-lg font-semibold mb-1">Congresso dia 22 (08h às 17h)</p>
+                    <p class="text-gray-400 text-sm uppercase tracking-wide"> Auditório do UNIBH</p>
+                </div>
+            </div>
+
+            <div class="mt-12">
+                <!-- Botão com classes de responsividade -->
+                <a href="https://doity.com.br/mulheresnapoliciia" target="_blank" class="inline-block w-full md:w-auto bg-policeYellow text-policeBlack font-extrabold py-3 px-6 md:py-4 md:px-12 rounded text-base md:text-xl hover:bg-white transition duration-300 shadow-lg text-center whitespace-normal leading-tight">
+                    QUERO ME INSCREVER
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section class="py-20 bg-policeDark">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-white text-center mb-16"><span class="text-policeYellow">O Que Dizem</span> Quem Já Participou</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-policeGray p-8 rounded relative">
+                    <i class="fas fa-quote-left text-4xl text-policeYellow/20 absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-4 relative z-10">"Um evento transformador. Saí mais forte, mais preparada e mais inspirada para liderar na minha corporação."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center text-policeYellow font-bold">MM</div>
+                        <div>
+                            <p class="font-bold text-white">Inspetora M.M.</p>
+                            <p class="text-xs text-gray-500">Participante da 9ª edição</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-policeGray p-8 rounded relative">
+                    <i class="fas fa-quote-left text-4xl text-policeYellow/20 absolute top-4 left-4"></i>
+                    <p class="text-gray-300 italic mb-4 relative z-10">"Nunca havia participado de um congresso tão completo sobre o papel da mulher na segurança pública."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gray-600 rounded-full flex items-center justify-center text-policeYellow font-bold">JS</div>
+                        <div>
+                            <p class="font-bold text-white">Tenente J.S.</p>
+                            <p class="text-xs text-gray-500">Policial Militar</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO OFICIAL -->
+    <section class="py-20 bg-policeGray border-t border-b border-gray-800">
+        <div class="container mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-white mb-8 section-title inline-block">Assista ao Vídeo Oficial</h2>
+            
+            <div class="max-w-3xl mx-auto bg-black rounded-lg shadow-[0_0_30px_rgba(255,215,0,0.1)] overflow-hidden border border-gray-700 aspect-video relative">
+                <video controls class="w-full h-full object-cover">
+                    <source src="video.mp4" type="video/mp4">
+                    Seu navegador não suporta a exibição de vídeos.
+                </video>
+            </div>
+
+            <div class="mt-10">
+                <a href="https://doity.com.br/mulheresnapoliciia" target="_blank" class="inline-block w-full md:w-auto bg-policeYellow text-policeBlack font-extrabold py-3 px-6 md:py-4 md:px-12 rounded text-base md:text-xl hover:bg-white transition duration-300 shadow-lg animate-pulse text-center whitespace-normal leading-tight">
+                    GARANTIR MINHA VAGA AGORA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-20 bg-policeBlack">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <h2 class="text-3xl font-bold text-white mb-10 text-center">Perguntas Frequentes</h2>
+            
+            <div class="space-y-4">
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>Como faço minha inscrição?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Acesse o link oficial e preencha o formulário. O pagamento confirma a vaga.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>Qual a carga horária do certificado?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">20 horas – entregue por e-mail em até 10 dias úteis após o evento.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>O evento é aberto a homens?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Sim, desde que interessados nos temas abordados.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>Há política de cancelamento?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Cancelamentos podem ser solicitados até 07 dias da data da inscrição.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>O congresso oferece alimentação?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Não. Porém haverá coffee break e diversas opções no entorno do UNIBH.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>Há estacionamento no local?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Sim.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>Posso assistir apenas um dos dias?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Sim, mas o valor é integral e o certificado considera a programação completa.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>O evento será transmitido online?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Parte da programação poderá ser disponibilizada posteriormente (opcional).</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>Como recebo o certificado?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">Por e-mail, após confirmação da participação.</p>
+                </details>
+                <details class="group bg-policeGray rounded p-4 cursor-pointer border border-gray-800 hover:border-policeYellow/50 transition">
+                    <summary class="flex justify-between items-center font-bold text-white list-none">
+                        <span>Posso levar acompanhantes?</span>
+                        <span class="transition group-open:rotate-180 text-policeYellow"><i class="fas fa-chevron-down"></i></span>
+                    </summary>
+                    <p class="text-gray-400 mt-4 pl-4 border-l-2 border-policeYellow">A entrada é permitida apenas para inscritos.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="relative bg-policeDark text-white pt-16 pb-6 border-t border-gray-800">
+        <!-- Background Imagem + Camada Escura -->
+        <div class="absolute inset-0 z-0">
+            <!-- object-top garante que o topo da imagem (rostos) apareça -->
+            <img src="img15.png" class="w-full h-full object-cover object-top">
+            <!-- Camada preta com 80% de opacidade para escurecer -->
+            <div class="absolute inset-0 bg-policeBlack/80"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-6">
+                <div class="text-center md:text-left">
+                    <h3 class="text-2xl font-bold uppercase tracking-widest text-policeYellow mb-2">Mulheres na Polícia</h3>
+                    <p class="text-sm text-gray-400">10º Congresso Brasileiro</p>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="font-bold text-lg mb-2">Dúvidas?</p>
+                    <p class="flex items-center justify-center md:justify-end gap-2 text-gray-300"><i class="fas fa-envelope text-policeYellow"></i> congressomulheresnapolicia@gmail.com</p>
+                    <p class="flex items-center justify-center md:justify-end gap-2 text-gray-300 mt-2"><i class="fab fa-whatsapp text-policeYellow"></i> (83) 9.9805-5048</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 text-center text-xs text-gray-500">&copy; 2026 Congresso Brasileiro Sobre Mulheres na Polícia. Todos os direitos reservados.</div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE ZOOM (LIGHTBOX) -->
+    <div id="imageModal" class="fixed inset-0 z-[60] bg-black/95 hidden flex justify-center items-center p-4 cursor-zoom-out" onclick="closeModal()">
+        <button class="absolute top-6 right-6 text-white text-4xl hover:text-policeYellow">&times;</button>
+        <img id="modalImg" src="" class="max-w-full max-h-screen rounded-lg shadow-[0_0_30px_rgba(255,215,0,0.3)] object-contain">
+    </div>
+
+    <!-- Scripts do Swiper e Lógica do Modal -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        // Inicializa o Carrossel (Swiper)
+        var swiper = new Swiper(".mySwiper", {
+            slidesPerView: 1,
+            spaceBetween: 20,
+            loop: true, // Faz rodar infinito
+            autoplay: {
+                delay: 2500, // Tempo em milissegundos
+                disableOnInteraction: false,
+            },
+            breakpoints: {
+                640: {
+                    slidesPerView: 2,
+                    spaceBetween: 20,
+                },
+                1024: {
+                    slidesPerView: 4, // Mostra 4 no PC, mas roda 1 por 1
+                    spaceBetween: 20,
+                },
+            },
+        });
+
+        // Funções do Modal (Zoom)
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImg');
+
+        function openModal(src) {
+            // Pausa o carrossel quando abre o zoom
+            swiper.forEach(s => s.autoplay.stop());
+            
+            modalImg.src = src;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            // Volta o carrossel a rodar
+            swiper.forEach(s => s.autoplay.start());
+        }
+    </script>
+
+</body>
+</html>
